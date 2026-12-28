@@ -1,0 +1,26 @@
+{
+  "name": "llm-by-hand-editor",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild entry.js --bundle --format=esm --minify --legal-comments=eof --outfile=../web/editor.js"
+  },
+  "dependencies": {
+    "@codemirror/autocomplete": "6.20.4",
+    "@codemirror/commands": "6.11.2",
+    "@codemirror/lang-cpp": "6.0.3",
+    "@codemirror/language": "6.13.1",
+    "@codemirror/lint": "6.9.8",
+    "@codemirror/search": "6.7.3",
+    "@codemirror/state": "6.7.6",
+    "@codemirror/view": "6.44.5",
+    "@lezer/highlight": "1.2.5",
+    "@replit/codemirror-indentation-markers": "6.5.3",
+    "@replit/codemirror-minimap": "0.5.2",
+    "@replit/codemirror-vim": "6.4.0",
+    "marked": "18.4.4"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

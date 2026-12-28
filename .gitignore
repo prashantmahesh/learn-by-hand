@@ -1,0 +1,9 @@
+# Made when a course runs: the learner's own work, and the model
+workspace/
+models/
+.update/
+.backup-*/
+
+__pycache__/
+node_modules/
+.DS_Store

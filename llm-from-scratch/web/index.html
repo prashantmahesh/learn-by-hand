@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="token" content="{{TOKEN}}">
+<title>LLM by hand</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%231f56c9'/><path d='M4 4v8h3M9 12V4l3 4' stroke='white' stroke-width='1.6' fill='none'/></svg>">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.dataset.theme = localStorage.getItem("llm.theme") || "dark";</script>
+</head>
+<body>
+<header>
+  <button id="toggle-rail" class="quiet" aria-label="Show or hide the lesson list" aria-expanded="true"><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M0 1h18M0 7h18M0 13h18" stroke="currentColor" stroke-width="1.6"/></svg></button>
+  <strong>LLM by hand</strong>
+  <ol id="map" aria-label="What you've built so far"></ol>
+  <span id="count"></span>
+  <button id="vim" class="quiet" aria-pressed="false">Vim</button>
+  <button id="theme" class="quiet">Dark</button>
+</header>
+<div id="model" role="status" hidden></div>
+<main>
+  <nav id="rail" aria-label="Lessons"></nav>
+  <article id="guide" tabindex="-1"></article>
+  <div class="grip" id="grip-guide" role="separator" aria-orientation="vertical" aria-label="Resize the guide" tabindex="0"></div>
+  <section id="bench" aria-label="Your code">
+    <div class="bar">
+      <span id="file" title="">llm.cpp</span><span id="saved" role="status"></span>
+      <label title="Slower, but it catches many bad memory accesses"><input type="checkbox" id="safe"> Sanitizers</label>
+      <button id="stop" hidden title="Control + C">Stop</button>
+      <button id="check" class="main" title="Command or Ctrl + B">Check this lesson</button>
+    </div>
+    <div id="disk" hidden>llm.cpp changed outside this window. <button id="disk-load">Load that version</button> <button id="disk-keep">Keep this one</button></div>
+    <div id="editor"></div>
+    <div id="status"><button id="goto" class="quiet" title="Jump to a function or type (Command + R)">Go to symbol</button><button id="commands" class="quiet" title="All editor commands (Command + Shift + P)">Commands</button><span id="where"></span><span>Spaces: 2</span><span>C++</span></div>
+    <div class="grip flat" id="grip-panel" role="separator" aria-orientation="horizontal" aria-label="Resize the results" tabindex="0"></div>
+    <div id="panel">
+      <div class="tabs" role="tablist">
+        <button role="tab" id="tab-checks" aria-controls="checks" aria-selected="true">Checks</button>
+        <button role="tab" id="tab-console" aria-controls="console" aria-selected="false">Console</button>
+        <button id="check-all" class="quiet">Check everything so far</button>
+      </div>
+      <div id="checks" role="tabpanel" aria-labelledby="tab-checks" aria-live="polite"></div>
+      <div id="console" role="tabpanel" aria-labelledby="tab-console" hidden>
+        <pre id="screen" tabindex="0" aria-live="polite"></pre>
+        <form id="run"><label for="line" id="prompt">$</label><input id="line" autocomplete="off" autocapitalize="off" spellcheck="false"><button id="halt" type="button" hidden title="Control + C">Stop</button><button id="eof" type="button" hidden title="Control + D">End input</button></form>
+      </div>
+    </div>
+  </section>
+</main>
+<dialog id="palette" aria-label="Go to anything"><input id="ask" role="combobox" aria-expanded="true" aria-controls="answers" autocomplete="off" spellcheck="false"><ul id="answers" role="listbox"></ul></dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
